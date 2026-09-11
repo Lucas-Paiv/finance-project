@@ -49,7 +49,7 @@ function App() {
   return (
     <div>
       <div>
-        <h1>Aplicativo de Finanças</h1>
+        <h1>Meu Primeiro Aplicativo de Finanças</h1>
         <form onSubmit={handleSubmit}>
           <input
             type="text"

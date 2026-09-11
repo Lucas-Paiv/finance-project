@@ -29,6 +29,19 @@ app.get("/transactions", (req, res) => {
     res.json(transactions);
 });
 
+app.get("/transactions/:id", (req, res) =>{
+    const id = Number(req.params.id)
+    const transaction = transactions.find(t => t.id == id)
+
+    if(!transaction){
+        return res.status(404).json({
+            message: "Transação não encontrada"
+        })
+    }
+
+    return res.status(200).json(transaction)
+})
+
 app.post('/transactions', (req, res) => {
     const {description, amount, type} = req.body;
 
@@ -45,5 +58,6 @@ app.post('/transactions', (req, res) => {
 });
 
 app.listen(3000, () => {
-    console.log("Servidor rodando em http://localhost:3000");
-});
+    console.log("VERSÃO NOVA DO BACKEND")
+    console.log("Servidor rodando em http://localhost:3000")
+})

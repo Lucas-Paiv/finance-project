@@ -1,0 +1,41 @@
+services:
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/src
+          target: /app/src
+        - action: rebuild
+          path: ./backend/package.json
+    command: npm run dev
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+        - action: rebuild
+          path: ./frontend/package.json
+    command: npm run dev -- --host 0.0.0.0
+
+  postgres:
+    image: postgres:18 ##crie esse serviço a partir dessa imagem
+    environment:
+       POSTGRES_USER: finance_user ##Usuário
+       POSTGRES_PASSWORD: finance_password ##Senha
+       POSTGRES_DB: finance_db ##Nome do DB
+    ports: 
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql ##aonde volumes será armazenado no docker
+
+volumes:
+  postgres_data: ##compose contém um volume chamado postgres_data
